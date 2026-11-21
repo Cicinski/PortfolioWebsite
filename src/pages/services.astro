@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+
+const offers = [
+  {
+    name: 'IAM assessment',
+    duration: '2–3 weeks · fixed price',
+    for: 'Organisations that need an independent view before an audit, a platform choice or a big change.',
+    deliverables: ['Maturity score across authentication, authorization, lifecycle, privileged and machine identity',
+      'Top risks with evidence, mapped to your regulations (DORA, PSD2, ISO 27001, SOX)',
+      'A prioritised 12-month roadmap with effort estimates'],
+  },
+  {
+    name: 'Customer identity (CIAM) design',
+    duration: '3–6 weeks',
+    for: 'B2C and B2B2C platforms: SaaS, fintech, benefits, marketplaces.',
+    deliverables: ['Tenancy model, login and federation design (OIDC, SAML, SCIM)',
+      'Account lifecycle, consent and privacy-by-design', 'Reference implementation and test suite'],
+  },
+  {
+    name: 'Open Banking / FAPI readiness',
+    duration: '2–4 weeks',
+    for: 'Banks, payment institutions and TPPs implementing PSD2/PSD3 or FAPI 2.0 APIs.',
+    deliverables: ['Gap analysis against FAPI 2.0 and the RTS on SCA', 'Authorization server configuration and consent design',
+      'Conformance-style attack tests for your APIs'],
+  },
+  {
+    name: 'Authorization architecture',
+    duration: '3–5 weeks',
+    for: 'Teams whose permissions have outgrown roles: delegation, multi-tenancy, approvals.',
+    deliverables: ['RBAC / ABAC / ReBAC model for your domain', 'Policy-as-code with OpenFGA or OPA, with tests in CI',
+      'Step-up and transaction-approval patterns'],
+  },
+  {
+    name: 'Keycloak, Entra ID or Okta implementation',
+    duration: 'By the sprint',
+    for: 'Hands-on delivery alongside your team.',
+    deliverables: ['Configuration as code, custom extensions where needed', 'Migration from legacy web access management',
+      'Runbooks and knowledge transfer'],
+  },
+];
+---
+<Base title="Services" description="Fixed-scope identity and access management services for regulated finance and SaaS.">
+  <section class="hero">
+    <p class="eyebrow">Services</p>
+    <h1>Identity work with a clear scope and a clear result</h1>
+    <p class="lead">Fixed-scope engagements, each ending with documents and code your team keeps: architecture, decision records, tests and runbooks.</p>
+  </section>
+
+  <div class="grid">
+    {offers.map((o) => (
+      <article class="card">
+        <h3>{o.name}</h3>
+        <p class="muted" style="font-size:.9rem">{o.duration}</p>
+        <p>{o.for}</p>
+        <ul style="padding-left:1.1em;margin:0">{o.deliverables.map((d) => <li>{d}</li>)}</ul>
+      </article>
+    ))}
+  </div>
+
+  <section>
+    <h2>How an engagement runs</h2>
+    <ol class="roadmap">
+      <li><span class="num">1</span><div><strong>Free 30-minute call</strong><br /><span class="muted">Your context, constraints and what "done" looks like.</span></div></li>
+      <li><span class="num">2</span><div><strong>Written proposal</strong><br /><span class="muted">Scope, deliverables, timeline and a fixed price where possible.</span></div></li>
+      <li><span class="num">3</span><div><strong>Delivery in short iterations</strong><br /><span class="muted">Weekly demos; decisions recorded as they are made.</span></div></li>
+      <li><span class="num">4</span><div><strong>Handover</strong><br /><span class="muted">Your team owns the result: docs, code, tests and runbooks.</span></div></li>
+    </ol>
+  </section>
+
+  <p style="margin-top:32px"><a class="btn primary" href="/contact">Start with a call</a></p>
+</Base>

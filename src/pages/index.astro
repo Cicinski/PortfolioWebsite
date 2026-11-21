@@ -1,0 +1,94 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { site } from '../site.config';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const built = projects.filter((p) => p.data.status === 'built');
+const caseStudies = built.filter((p) => p.data.kind === 'case-study');
+const tools = built.filter((p) => p.data.kind === 'tool');
+const planned = projects.filter((p) => p.data.status === 'planned');
+const tests = built.flatMap((p) => p.data.metrics).filter((m) => /test|check/.test(m.label))
+  .reduce((n, m) => n + Number(m.value), 0);
+
+const capabilities = [
+  ['Authentication & federation', 'OIDC, OAuth 2.x, SAML 2.0, FAPI 2.0, MFA, step-up, passkeys'],
+  ['Customer identity (CIAM)', 'Multi-tenant B2B2C, identity-first login, consent, account lifecycle'],
+  ['Authorization', 'RBAC, ABAC, ReBAC (OpenFGA), policy as code (OPA), delegated admin'],
+  ['Lifecycle & governance', 'SCIM 2.0, joiner/mover/leaver, eligibility, SoD, access reviews'],
+  ['Security engineering', 'Sender-constrained tokens, threat modelling, attack testing, PKI'],
+  ['Regulated environments', 'PSD2 / RTS, DORA, GDPR, NIST 800-63, ISO 27001 mapping'],
+];
+---
+<Base>
+  <section class="hero">
+    <p class="eyebrow">{site.role}</p>
+    <h1>{site.tagline}</h1>
+    <p class="lead">{site.intro}</p>
+    <div class="actions">
+      <a class="btn primary" href="/projects">See the case studies</a>
+      <a class="btn ghost" href="/services">Work with me</a>
+    </div>
+    <ul class="chips">
+      <li class="chip">Banking</li><li class="chip">Benefits &amp; HR SaaS</li><li class="chip">Keycloak</li>
+      <li class="chip">OAuth / OIDC / SAML</li><li class="chip">SCIM</li><li class="chip">OpenFGA · OPA</li>
+    </ul>
+  </section>
+
+  <div class="metrics" aria-label="Portfolio at a glance">
+    <div class="metric"><strong>{caseStudies.length}</strong><span>working reference implementations</span></div>
+    <div class="metric"><strong>{tests}+</strong><span>automated security tests</span></div>
+    <div class="metric"><strong>12</strong><span>architecture decision records</span></div>
+    <div class="metric"><strong>3</strong><span>platform gaps found by testing, documented</span></div>
+  </div>
+
+  <section>
+    <h2>Case studies</h2>
+    <p class="muted">Each one is a runnable system with architecture docs, decision records, a threat model and attack tests. The companies are fictional; the problems are the ones I meet at work.</p>
+    <div class="grid">
+      {caseStudies.map((p) => <ProjectCard project={p} />)}
+    </div>
+  </section>
+
+  {tools.length > 0 && (
+    <section>
+      <h2>Open-source tools</h2>
+      <p class="muted">Small, sharp tools I build for the identity community.</p>
+      <div class="grid">
+        {tools.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </section>
+  )}
+
+  <section>
+    <h2>What I work on</h2>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          {capabilities.map(([area, detail]) => <tr><th scope="row">{area}</th><td>{detail}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>How I work</h2>
+    <div class="grid">
+      <div class="card"><h3>Standards first</h3><p class="muted">FAPI, OIDC, SCIM and RFC-defined flows before custom code. Custom code only where a standard leaves a gap, and then small and tested.</p></div>
+      <div class="card"><h3>Proven by tests</h3><p class="muted">Every security claim has an automated test that attacks it. Several real platform gaps were found this way and documented.</p></div>
+      <div class="card"><h3>Decisions written down</h3><p class="muted">Architecture decision records explain the trade-offs, so your team can maintain the design after I leave.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Roadmap</h2>
+    <p class="muted">Next projects, building towards full coverage of workforce, customer and machine identity.</p>
+    <ol class="roadmap">
+      {planned.map((p) => (
+        <li><span class="num">{String(p.data.order).padStart(2, '0')}</span>
+          <div><strong>{p.data.title}</strong><br /><span class="muted">{p.data.summary}</span></div></li>
+      ))}
+    </ol>
+  </section>
+</Base>

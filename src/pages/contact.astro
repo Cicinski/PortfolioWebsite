@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+---
+<Base title="Contact" description={`Contact ${site.name} about identity and access management work.`}>
+  <section class="hero">
+    <p class="eyebrow">Contact</p>
+    <h1>Let's talk about your identity platform</h1>
+    <p class="lead">{site.availability}. {site.location}.</p>
+    <div class="actions">
+      <a class="btn primary" href={`mailto:${site.email}?subject=IAM%20engagement`}>Email {site.email}</a>
+      {site.links.booking && <a class="btn ghost" href={site.links.booking}>Book a 30-minute call</a>}
+      <a class="btn ghost" href={site.links.linkedin} rel="me noopener">LinkedIn</a>
+    </div>
+  </section>
+  <section class="prose">
+    <h2>Helpful to include</h2>
+    <ul>
+      <li>Your industry and any regulations that apply (PSD2, DORA, HIPAA, SOX…)</li>
+      <li>Current identity platforms (Keycloak, Entra ID, Okta, Ping, ForgeRock, legacy WAM)</li>
+      <li>What you want to change, and by when</li>
+    </ul>
+    <p class="muted">This site uses no cookies, analytics or trackers.</p>
+  </section>
+</Base>
