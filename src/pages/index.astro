@@ -86,7 +86,7 @@ const capabilities = [
     <p class="muted">Next projects, building towards full coverage of workforce, customer and machine identity.</p>
     <ol class="roadmap">
       {planned.map((p) => (
-        <li><span class="num">{String(p.data.order).padStart(2, '0')}</span>
+        <li><span class="num">{p.data.label ?? String(p.data.order).padStart(2, '0')}</span>
           <div><strong>{p.data.title}</strong><br /><span class="muted">{p.data.summary}</span></div></li>
       ))}
     </ol>

@@ -8,6 +8,7 @@ const projects = defineCollection({
     order: z.number(),
     status: z.enum(['built', 'planned']),
     kind: z.enum(['case-study', 'tool']).default('case-study'),
+    label: z.string().optional(), // short roadmap label, e.g. "T2" for tools
     domain: z.string(), // e.g. "Banking · Open Banking"
     summary: z.string(),
     repo: z.string().optional(), // repository name, joined with site.repoBase
