@@ -1,6 +1,6 @@
 // Everything personal lives here. Fill in the TODOs before deploying.
 export const site = {
-  name: 'Your Name', // TODO
+  name: 'Grecu Cosmin',
   role: 'IAM Engineer & Identity Architect',
   tagline: 'Identity architecture for regulated finance and B2B SaaS',
   intro:
