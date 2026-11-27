@@ -2,8 +2,8 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  // TODO: set to your real domain before deploying (used for canonical URLs and the sitemap)
-  site: 'https://example.com',
+  // Public URL, used for canonical links
+  site: 'https://portfolio.cicinski.dev',
   output: 'static',
   trailingSlash: 'ignore',
   markdown: {
