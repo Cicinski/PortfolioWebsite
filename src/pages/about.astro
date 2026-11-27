@@ -6,21 +6,25 @@ import { site } from '../site.config';
   <section class="hero">
     <p class="eyebrow">About</p>
     <h1>Hi, I'm {site.name}.</h1>
-    <!-- TODO: rewrite in your own words; keep employers anonymous if your contracts require it -->
-    <p class="lead">I'm an IAM engineer moving into identity architecture. I've spent my career on identity in two demanding places: a bank, where every control is audited, and an employee-benefits platform, where every customer brings their own identity provider and HR system.</p>
+    <p class="lead">I'm an identity architect. I've spent my career on identity in two demanding places: a bank, where every control is audited and every outage is counted, and an employee-benefits platform, where every client brings their own identity provider and their own way of sending data.</p>
   </section>
 
   <section class="prose">
     <h2>Experience</h2>
-    <h3>IAM Engineer · Banking</h3>
+    <h3>IAM Platform Architect, Reliability Engineering · Infosys, for ABN AMRO</h3>
     <p class="muted">TODO: dates</p>
     <ul>
-      <li>TODO: your real responsibilities and outcomes (for example: platforms operated, migrations led, audits passed, MFA rollout scale).</li>
+      <li>I own the reliability and health metrics for the bank's identity platform: compliance, certificate management, vulnerabilities in code and on hosts, downtime, incident management, SSO usage and non-personal accounts (NPAs).</li>
+      <li>I migrated PingFederate to configuration as code, so every change is versioned, reviewed and repeatable across environments.</li>
+      <li>I'm automating the onboarding of OAuth clients, turning a manual, ticket-driven process into a self-service pipeline with guardrails.</li>
     </ul>
-    <h3>IAM Engineer · Employee benefits platform</h3>
+    <h3>Identity &amp; Integration Engineer · Mercer (Darwin)</h3>
     <p class="muted">TODO: dates</p>
     <ul>
-      <li>TODO: for example: employer SSO onboarding, SCIM/HR integrations, customer identity at scale.</li>
+      <li>I built SAML SSO configurations for employer clients on Darwin, Mercer's benefits platform.</li>
+      <li>I wrote custom code in the platform's own scripting language and custom SQL queries for client-specific rules and reporting.</li>
+      <li>I troubleshot SFTP file integrations between clients and the platform.</li>
+      <li>I worked with SecureBlackbox, the security library that handled SAML, SFTP and other protocols in the platform's backend.</li>
     </ul>
 
     <h2>Certifications</h2>
