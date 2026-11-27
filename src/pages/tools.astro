@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const tools = (await getCollection('projects', (p) => p.data.kind === 'tool')).sort(
+  (a, b) => Number(b.data.status === 'built') - Number(a.data.status === 'built') || a.data.order - b.data.order,
+);
+---
+<Base title="Tools" description="Open-source identity tools: a local SAML decoder and an interactive visualiser of OAuth, OIDC, SAML and SCIM flows.">
+  <section class="hero">
+    <p class="eyebrow">Open-source tools</p>
+    <h1>Small, sharp tools for identity work</h1>
+    <p class="lead">Tools I build for the identity community: for debugging federation safely, and for teaching what really happens between the systems. They are free, open source, and send no data anywhere.</p>
+  </section>
+  <div class="grid">
+    {tools.map((p) => <ProjectCard project={p} />)}
+  </div>
+</Base>
