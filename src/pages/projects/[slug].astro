@@ -38,7 +38,8 @@ const repoUrl = p.repo ? `${site.repoBase}/${p.repo}` : undefined;
           <dt>Stack</dt>
           <dd><ul class="chips">{p.stack.map((s) => <li class="chip">{s}</li>)}</ul></dd>
         </dl>
-        {repoUrl && <a class="btn primary" style="margin-top:18px;text-align:center" href={repoUrl}>View the code</a>}
+        {p.url && <a class="btn primary" style="margin-top:18px;display:block;text-align:center" href={p.url}>Open {project.id} ↗</a>}
+        {repoUrl && <a class={`btn ${p.url ? 'ghost' : 'primary'}`} style="margin-top:10px;display:block;text-align:center" href={repoUrl}>View the code</a>}
       </div>
     </aside>
   </div>

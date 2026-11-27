@@ -15,4 +15,5 @@ const num = p.kind === 'tool' ? 'Open-source tool' : String(p.order).padStart(2,
     {p.standards.slice(0, 4).map((s) => <li class="chip accent">{s}</li>)}
   </ul>
   {built && <a class="more" href={`/projects/${project.id}`}>{p.kind === 'tool' ? 'See the tool →' : 'Read the case study →'}</a>}
+  {built && p.url && <a class="more" href={p.url}>Open it live ↗</a>}
 </article>

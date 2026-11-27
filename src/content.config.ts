@@ -12,6 +12,7 @@ const projects = defineCollection({
     domain: z.string(), // e.g. "Banking · Open Banking"
     summary: z.string(),
     repo: z.string().optional(), // repository name, joined with site.repoBase
+    url: z.string().url().optional(), // where a released tool runs, e.g. https://flowscope.cicinski.dev
     stack: z.array(z.string()).default([]),
     standards: z.array(z.string()).default([]),
     highlights: z.array(z.string()).default([]),
