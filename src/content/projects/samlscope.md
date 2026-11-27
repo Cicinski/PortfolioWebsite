@@ -5,7 +5,7 @@ status: built
 kind: tool
 domain: Desktop app (Windows, Linux) + CLI
 summary: Decode, verify and security-lint SAML messages without sending personal data to online decoders. Real signature verification, signature-wrapping and comment-injection detection, hardened against hostile XML.
-# repo: samlscope  # TODO: uncomment once the GitHub repo is public
+repo: samlscope
 stack: [Python, Qt for Python (PySide6), lxml, signxml, PyInstaller]
 standards: [SAML 2.0, XML Signature, HTTP-POST & Redirect bindings]
 highlights:
