@@ -11,11 +11,11 @@ export const site = {
   email: 'hello@example.com', // TODO
   links: {
     linkedin: 'https://www.linkedin.com/in/your-profile', // TODO
-    github: 'https://github.com/your-handle', // TODO (or GitLab)
+    github: 'https://github.com/Cicinski',
     booking: '', // TODO optional: a Cal.com / Calendly link
   },
   // Repository base used for "View the code" links. Each project is its own repo.
-  repoBase: 'https://github.com/your-handle', // TODO
+  repoBase: 'https://github.com/Cicinski',
 };
 
 export const nav = [

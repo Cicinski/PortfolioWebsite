@@ -4,7 +4,7 @@ order: 1
 status: built
 domain: Banking · Open Banking / PSD2
 summary: A bank's consent-based account access for third-party apps, with sender-constrained tokens, strong customer authentication and immediate consent revocation. 27 automated attack tests.
-repo: 01-open-banking-fapi
+# repo: 01-open-banking-fapi  # TODO: uncomment once the GitHub repo is public
 stack: [Keycloak 26, Java (Keycloak SPI), Python / FastAPI, Postgres, Docker]
 standards: [FAPI 2.0, OAuth 2.0 PAR, DPoP (RFC 9449), PKCE, private_key_jwt, RFC 9207, OIDC, PSD2 RTS]
 highlights:

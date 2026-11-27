@@ -4,7 +4,7 @@ order: 3
 status: built
 domain: Banking · Corporate payments
 summary: Who may act on which account (ReBAC, delegated by the customer's admin) and whether this payment is allowed (limits, separation of duties, dual control, step-up MFA). Policies unit-tested and explainable.
-repo: 03-fine-grained-authz
+# repo: 03-fine-grained-authz  # TODO: uncomment once the GitHub repo is public
 stack: [OpenFGA, Open Policy Agent (Rego), Keycloak 26, Python / FastAPI, Docker]
 standards: [ReBAC (Zanzibar model), ABAC, RFC 9470 step-up, OIDC acr / auth_time, PKCE]
 highlights:

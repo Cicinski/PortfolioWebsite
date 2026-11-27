@@ -4,7 +4,7 @@ order: 2
 status: built
 domain: SaaS · HR & benefits
 summary: Employers bring their own login (OIDC, SAML or none), HR systems drive joiners, movers and leavers over SCIM, and a custom guard blocks cross-tenant account takeover. 24 end-to-end tests.
-repo: 02-b2b2c-ciam
+# repo: 02-b2b2c-ciam  # TODO: uncomment once the GitHub repo is public
 stack: [Keycloak 26 Organizations, Java (Keycloak SPI), Python / FastAPI, Postgres, Mailpit, Docker]
 standards: [OIDC, SAML 2.0, SCIM 2.0, OIDC Back-Channel Logout, PKCE, private_key_jwt, TOTP]
 highlights:
