@@ -1,6 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../site.config';
+
+// Months are counted inclusively, like LinkedIn: Feb 2023 to May 2025 is 2 yrs 4 mos.
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function months(start: string, end?: string) {
+  const [sy, sm] = start.split('-').map(Number);
+  const now = new Date();
+  const [ey, em] = end ? end.split('-').map(Number) : [now.getFullYear(), now.getMonth() + 1];
+  return (ey - sy) * 12 + (em - sm) + 1;
+}
+function duration(total: number) {
+  const y = Math.floor(total / 12), m = total % 12;
+  const parts = [];
+  if (y) parts.push(`${y} yr${y > 1 ? 's' : ''}`);
+  if (m) parts.push(`${m} mo${m > 1 ? 's' : ''}`);
+  return parts.join(' ');
+}
+function span(start: string, end?: string) {
+  const label = (ym: string) => { const [a, b] = ym.split('-').map(Number); return `${MONTHS[b - 1]} ${a}`; };
+  return `${label(start)} – ${end ? label(end) : 'Present'} · ${duration(months(start, end))}`;
+}
+const CURRENT_START = '2025-06';
 ---
 <Base title="About" description={`About ${site.name}, ${site.role}.`}>
   <section class="hero">
@@ -11,15 +32,17 @@ import { site } from '../site.config';
 
   <section class="prose">
     <h2>Experience</h2>
-    <h3>IAM Platform Architect, Reliability Engineering · Infosys, for ABN AMRO</h3>
-    <p class="muted">TODO: dates</p>
+    <h3>Infosys, for ABN AMRO</h3>
+    <p class="muted" data-start={CURRENT_START}>{span(CURRENT_START)}</p>
+    <p><strong>IAM Platform Architect, Reliability Engineering</strong></p>
     <ul>
       <li>I own the reliability and health metrics for the bank's identity platform: compliance, certificate management, vulnerabilities in code and on hosts, downtime, incident management, SSO usage and non-personal accounts (NPAs).</li>
       <li>I migrated PingFederate to configuration as code, so every change is versioned, reviewed and repeatable across environments.</li>
       <li>I'm automating the onboarding of OAuth clients, turning a manual, ticket-driven process into a self-service pipeline with guardrails.</li>
     </ul>
-    <h3>Identity &amp; Integration Engineer · Mercer (Darwin)</h3>
-    <p class="muted">TODO: dates</p>
+    <h3>Mercer (Darwin)</h3>
+    <p class="muted">{span('2023-02', '2025-05')}</p>
+    <p><strong>Identity &amp; Integration Engineer</strong></p>
     <ul>
       <li>I built SAML SSO configurations for employer clients on Darwin, Mercer's benefits platform.</li>
       <li>I wrote custom code in the platform's own scripting language and custom SQL queries for client-specific rules and reporting.</li>
@@ -38,4 +61,18 @@ import { site } from '../site.config';
       <li><strong>The HR system knows who should have access.</strong> Identity providers only prove who someone is.</li>
     </ul>
   </section>
+
+  <!-- Keep the current role's duration accurate between deploys. -->
+  <script is:inline>
+    document.querySelectorAll('[data-start]').forEach((el) => {
+      const [sy, sm] = el.dataset.start.split('-').map(Number);
+      const now = new Date();
+      const total = (now.getFullYear() - sy) * 12 + (now.getMonth() + 1 - sm) + 1;
+      const y = Math.floor(total / 12), m = total % 12;
+      const parts = [];
+      if (y) parts.push(y + ' yr' + (y > 1 ? 's' : ''));
+      if (m) parts.push(m + ' mo' + (m > 1 ? 's' : ''));
+      el.textContent = el.textContent.replace(/·.*$/, '· ' + parts.join(' '));
+    });
+  </script>
 </Base>
