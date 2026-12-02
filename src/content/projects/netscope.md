@@ -57,12 +57,15 @@ A network monitor needs packet capture, which is a privileged operation. The des
 
 Without capture rights, netscope still runs in a sockets-only mode that shows connections and ports but no bytes, and a banner explains what is missing.
 
-## What testing revealed
+## Implementation notes
 
-- **Linux drops one copy of loopback traffic** on the `any` capture device: the outgoing copy never arrives. Local connections would show downloads with no matching upload, so the engine credits the sender's upload and the receiver's download from the one copy it does receive, and ignores a duplicate if a libpcap version delivers both.
-- **libpcap's read call never times out on an idle network.** The capture thread could not stop until a packet arrived. It now uses non-blocking mode with `select`.
-- **A newer numpy broke the packaged app** while the unpackaged one worked, the same class of problem I met in samlscope. The build pins a tested combination and smoke-tests the packaged executable.
-- The obvious library for packet parsing, scapy, is GPL-2.0-only. netscope calls libpcap and Npcap directly through `ctypes` instead, which also keeps the per-packet cost low.
+Testing against live traffic on Linux showed two libpcap behaviours that needed handling.
+
+On the `any` capture device, loopback traffic arrives only once, because the outgoing copy is dropped. Without handling this, a local connection shows a download with no matching upload. netscope credits both ends from the copy it receives.
+
+On an idle network, libpcap's read call does not return when its timeout expires, so the capture thread could only stop after the next packet. Non-blocking reads with `select` fixed this.
+
+For packet capture, netscope calls libpcap and Npcap directly through `ctypes` rather than using scapy. scapy's GPL-2.0-only licence is not compatible with netscope's GPL-3.0-or-later, and the direct calls also keep the cost per packet low.
 
 ## Results
 
