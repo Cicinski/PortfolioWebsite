@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Booking from '../components/Booking.astro';
 import { site } from '../site.config';
 
 const offers = [
@@ -62,12 +63,14 @@ const offers = [
   <section>
     <h2>How an engagement runs</h2>
     <ol class="roadmap">
-      <li><span class="num">1</span><div><strong>Free 30-minute call</strong><br /><span class="muted">Your context, constraints and what "done" looks like.</span></div></li>
+      <li><span class="num">1</span><div><strong><a href="#book">Free 30-minute call</a></strong><br /><span class="muted">Your context, constraints and what "done" looks like.</span></div></li>
       <li><span class="num">2</span><div><strong>Written proposal</strong><br /><span class="muted">Scope, deliverables, timeline and a fixed price where possible.</span></div></li>
       <li><span class="num">3</span><div><strong>Delivery in short iterations</strong><br /><span class="muted">Weekly demos; decisions recorded as they are made.</span></div></li>
       <li><span class="num">4</span><div><strong>Handover</strong><br /><span class="muted">Your team owns the result: docs, code, tests and runbooks.</span></div></li>
     </ol>
   </section>
 
-  <p style="margin-top:32px"><a class="btn primary" href="/contact">Start with a call</a></p>
+  <Booking />
+
+  <p class="muted" style="margin-top:24px">Prefer email? <a href="/contact">Get in touch</a> instead.</p>
 </Base>

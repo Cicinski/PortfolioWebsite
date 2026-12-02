@@ -12,7 +12,7 @@ export const site = {
   links: {
     linkedin: 'https://www.linkedin.com/in/your-profile', // TODO
     github: 'https://github.com/Cicinski',
-    booking: '', // TODO optional: a Cal.com / Calendly link
+    booking: '', // TODO: Microsoft Bookings page URL (Bookings → Booking page → copy link)
   },
   // Repository base used for "View the code" links. Each project is its own repo.
   repoBase: 'https://github.com/Cicinski',

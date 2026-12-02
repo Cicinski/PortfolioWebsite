@@ -1,0 +1,96 @@
+---
+// Inline meeting scheduler. Set site.links.booking to a Microsoft Bookings
+// page (primary), or a Google Calendar appointment schedule, Cal.com or
+// Calendly link.
+//
+// The scheduler is a third-party iframe, so it only loads after the visitor
+// clicks: the page itself stays free of cookies and trackers until then.
+import { site } from '../site.config';
+
+const booking = site.links.booking;
+
+function embedUrl(raw: string): { src: string; provider: string } | null {
+  let u: URL;
+  try { u = new URL(raw); } catch { return null; }
+  if (u.protocol !== 'https:') return null;
+  const host = u.hostname.replace(/^www\./, '');
+  // Microsoft Bookings (included in Microsoft 365 Business Basic). Both the
+  // newer outlook.office.com/book/... and the older
+  // outlook.office365.com/owa/calendar/.../bookings/ page URLs embed as-is.
+  if ((host === 'outlook.office.com' || host === 'outlook.office365.com') &&
+      (u.pathname.startsWith('/book/') || u.pathname.includes('/bookings'))) {
+    return { src: u.toString(), provider: 'Microsoft Bookings' };
+  }
+  if (host === 'calendar.google.com' || host === 'calendar.app.google') {
+    // Short calendar.app.google links redirect to the full schedule URL;
+    // gv=true is Google's embed mode for appointment schedules.
+    if (host === 'calendar.google.com') u.searchParams.set('gv', 'true');
+    return { src: u.toString(), provider: 'Google Calendar' };
+  }
+  if (host === 'cal.com' || host.endsWith('.cal.com')) {
+    u.searchParams.set('embed', 'true');
+    return { src: u.toString(), provider: 'Cal.com' };
+  }
+  if (host === 'calendly.com') {
+    u.searchParams.set('embed_type', 'Inline');
+    u.searchParams.set('hide_gdpr_banner', '1');
+    if (Astro.site) u.searchParams.set('embed_domain', Astro.site.hostname);
+    return { src: u.toString(), provider: 'Calendly' };
+  }
+  return null;
+}
+
+const embed = booking ? embedUrl(booking) : null;
+---
+<section id="book" class="booking">
+  <h2>Book the free 30-minute call</h2>
+  {embed ? (
+    <>
+      <p class="muted">Pick a time that suits you; the invite lands in your calendar straight away.</p>
+      <div class="booking-frame" data-src={embed.src}>
+        <div class="booking-consent">
+          <p>The scheduler is provided by {embed.provider}, which may set its own cookies once loaded.</p>
+          <div class="actions">
+            <button type="button" class="btn primary" data-load-booking>Show available times</button>
+            <a class="btn ghost" href={booking} target="_blank" rel="noopener">Open in {embed.provider}</a>
+          </div>
+        </div>
+      </div>
+    </>
+  ) : (
+    <p class="muted">
+      Online booking is coming soon. Until then, <a href="/contact">get in touch</a> and suggest a few times that work for you.
+    </p>
+  )}
+</section>
+
+<style>
+  .booking { margin-top: 48px; }
+  .booking-frame {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); overflow: hidden; min-height: 260px; display: grid;
+  }
+  .booking-frame :global(iframe) { width: 100%; height: 720px; border: 0; display: block; background: #fff; }
+  .booking-consent { padding: 28px 22px; align-self: center; text-align: center; }
+  .booking-consent p { margin: 0 0 16px; color: var(--muted); }
+  .booking-consent .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  button.btn { font: inherit; font-weight: 600; cursor: pointer; }
+  @media (max-width: 600px) { .booking-frame :global(iframe) { height: 860px; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-load-booking]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const frame = btn.closest<HTMLElement>('.booking-frame');
+      const src = frame?.dataset.src;
+      if (!frame || !src) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = src;
+      iframe.title = 'Book a meeting';
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.replaceChildren(iframe);
+      iframe.focus();
+    });
+  });
+</script>
